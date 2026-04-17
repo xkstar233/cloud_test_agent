@@ -1,0 +1,237 @@
+[
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.task_parse",
+    "data": {
+      "skill": "core.task_parse"
+    }
+  },
+  {
+    "kind": "task_parse",
+    "severity": "info",
+    "message": "Loaded task cloud02_demo for CLOUD-02",
+    "data": {
+      "test_id": "CLOUD-02"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.config_load",
+    "data": {
+      "skill": "core.config_load"
+    }
+  },
+  {
+    "kind": "config_load",
+    "severity": "info",
+    "message": "Loaded rules for CLOUD-02",
+    "data": {
+      "rule_path": "rules\\cloud-02.yaml"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.session_init",
+    "data": {
+      "skill": "core.session_init"
+    }
+  },
+  {
+    "kind": "session_init",
+    "severity": "info",
+    "message": "Tool sessions initialized",
+    "data": {
+      "tool_status": {
+        "tshark_bin": null,
+        "newman_bin": null,
+        "mitmdump_bin": null,
+        "tshark": {
+          "ok": false,
+          "stderr": "not found in PATH"
+        },
+        "newman": {
+          "ok": false,
+          "stderr": "not found in PATH"
+        },
+        "mitm": {
+          "ok": true,
+          "note": "Library/bootstrap check is project-specific"
+        }
+      }
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: domain.tls_inspect",
+    "data": {
+      "skill": "domain.tls_inspect"
+    }
+  },
+  {
+    "kind": "tls_inspect",
+    "severity": "info",
+    "message": "TLS checked for api.example.com",
+    "data": {
+      "issues": []
+    }
+  },
+  {
+    "kind": "tls_inspect",
+    "severity": "warning",
+    "message": "TLS checked for ota.example.com",
+    "data": {
+      "issues": [
+        "unexpected_sni"
+      ]
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: domain.http_fuzz",
+    "data": {
+      "skill": "domain.http_fuzz"
+    }
+  },
+  {
+    "kind": "http_fuzz",
+    "severity": "info",
+    "message": "Executed template lock-doors",
+    "data": {
+      "status_code": 200
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: domain.replay_attack",
+    "data": {
+      "skill": "domain.replay_attack"
+    }
+  },
+  {
+    "kind": "replay_attack",
+    "severity": "info",
+    "message": "Replay variant exact_replay evaluated",
+    "data": {
+      "variant": "exact_replay",
+      "mutate_timestamp": false,
+      "mutate_sequence": false,
+      "mutate_target": false,
+      "expire_token": false,
+      "status_code": 200,
+      "vehicle_executed": false,
+      "mode": "modeled"
+    }
+  },
+  {
+    "kind": "replay_attack",
+    "severity": "info",
+    "message": "Replay variant expired_token_replay evaluated",
+    "data": {
+      "variant": "expired_token_replay",
+      "mutate_timestamp": false,
+      "mutate_sequence": false,
+      "mutate_target": false,
+      "expire_token": true,
+      "status_code": 403,
+      "vehicle_executed": false,
+      "mode": "modeled"
+    }
+  },
+  {
+    "kind": "replay_attack",
+    "severity": "info",
+    "message": "Replay variant modified_timestamp evaluated",
+    "data": {
+      "variant": "modified_timestamp",
+      "mutate_timestamp": true,
+      "mutate_sequence": false,
+      "mutate_target": false,
+      "expire_token": false,
+      "status_code": 403,
+      "vehicle_executed": false,
+      "mode": "modeled"
+    }
+  },
+  {
+    "kind": "replay_attack",
+    "severity": "info",
+    "message": "Replay variant modified_sequence evaluated",
+    "data": {
+      "variant": "modified_sequence",
+      "mutate_timestamp": false,
+      "mutate_sequence": true,
+      "mutate_target": false,
+      "expire_token": false,
+      "status_code": 403,
+      "vehicle_executed": false,
+      "mode": "modeled"
+    }
+  },
+  {
+    "kind": "replay_attack",
+    "severity": "info",
+    "message": "Replay variant modified_target evaluated",
+    "data": {
+      "variant": "modified_target",
+      "mutate_timestamp": false,
+      "mutate_sequence": false,
+      "mutate_target": true,
+      "expire_token": false,
+      "status_code": 403,
+      "vehicle_executed": false,
+      "mode": "modeled"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: analysis.result_judge",
+    "data": {
+      "skill": "analysis.result_judge"
+    }
+  },
+  {
+    "kind": "result_judge",
+    "severity": "info",
+    "message": "Rule-based judgement generated",
+    "data": {
+      "status": "pass",
+      "risk": "low"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: analysis.summary_gen",
+    "data": {
+      "skill": "analysis.summary_gen"
+    }
+  },
+  {
+    "kind": "summary_gen",
+    "severity": "info",
+    "message": "Structured summary created",
+    "data": {
+      "headline": "CLOUD-02 => PASS",
+      "risk_level": "low",
+      "key_points": [
+        "Modified or replayed commands were not executed in modeled evaluation"
+      ],
+      "observation_count": 20
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.log_persist",
+    "data": {
+      "skill": "core.log_persist"
+    }
+  }
+]

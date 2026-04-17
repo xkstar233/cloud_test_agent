@@ -1,0 +1,23 @@
+任务输入层：用户说“我要测 CLOUD-01”
+Agent 编排层：决定调用哪些 Skill、按什么顺序执行
+Skill 能力层：执行抓包、TLS 检查、重放、判定等具体动作
+工具适配层：给 Skill 提供 tshark、mitmproxy、Newman 等工具能力
+结果输出层：把证据和结论写成文件
+
+
+
+tshark_bin: null
+newman_bin: null
+mitmdump_bin: null
+tshark.ok: false
+newman.ok: false
+mitm.ok: true，但备注是 Library/bootstrap check is project-specific
+
+
+
+
+先接 requests/httpx最容易验证接口链路
+再接 tshark先把真实抓包跑通
+再接 GeoIP这样 CLOUD-04 很快就能落地
+然后接 Newman前提是你有 Collection
+最后接 mitmproxy因为它最依赖实验室网络和证书环境

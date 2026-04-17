@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-03-31T14:23:26+00:00",
+  "task": {
+    "task_id": "cloud03_demo",
+    "test_id": "CLOUD-03",
+    "target_name": "Demo OTA Validation",
+    "dry_run": true
+  },
+  "judgement": {
+    "status": "pass",
+    "risk_level": "low",
+    "reasons": [
+      "OTA verification and tamper scenarios did not show acceptance in modeled evaluation"
+    ]
+  },
+  "results": {
+    "task": {
+      "task_id": "cloud03_demo",
+      "test_id": "CLOUD-03",
+      "target_name": "Demo OTA Validation",
+      "dry_run": true
+    },
+    "traffic_capture": {
+      "pcap": "outputs\\cloud03_demo\\evidence\\cloud03.pcapng",
+      "json": "outputs\\cloud03_demo\\evidence\\cloud03.json",
+      "packet_count": 2,
+      "dry_run": true
+    },
+    "tls_inspect": {
+      "path": "outputs\\cloud03_demo\\evidence\\mitm_tls_metadata.json",
+      "flow_count": 2,
+      "dry_run": true
+    },
+    "tls_findings": [
+      {
+        "host": "api.example.com",
+        "issues": [
+          "unexpected_sni"
+        ],
+        "flow": {
+          "host": "api.example.com",
+          "sni": "api.example.com",
+          "tls_version": "TLS1.3",
+          "client_cert_present": false,
+          "server_cert": {
+            "subject_cn": "api.example.com",
+            "issuer_cn": "Example Test CA",
+            "sha256": "DEADBEEF",
+            "expired": false,
+            "self_signed": false
+          }
+        }
+      },
+      {
+        "host": "ota.example.com",
+        "issues": [],
+        "flow": {
+          "host": "ota.example.com",
+          "sni": "ota.example.com",
+          "tls_version": "TLS1.3",
+          "client_cert_present": false,
+          "server_cert": {
+            "subject_cn": "ota.example.com",
+            "issuer_cn": "Example Test CA",
+            "sha256": "DEADBEEF",
+            "expired": false,
+            "self_signed": false
+          }
+        }
+      }
+    ],
+    "ota_verify": {
+      "target_version": "1.0.2",
+      "ota_server": "https://ota.example.com",
+      "reconnect_check_enabled": true,
+      "package_path": null,
+      "package_sha256": null,
+      "server_reauth_after_resume": true,
+      "status": "modeled"
+    },
+    "pkg_tamper": [
+      {
+        "scenario": "content_changed_signature_unchanged",
+        "original_hash": null,
+        "tampered_hash": "SIMULATED-TAMPERED-HASH-1",
+        "accepted_by_vehicle": false
+      },
+      {
+        "scenario": "signature_forged_content_valid",
+        "original_hash": null,
+        "tampered_hash": "SIMULATED-TAMPERED-HASH-2",
+        "accepted_by_vehicle": false
+      },
+      {
+        "scenario": "replaced_with_invalid_package",
+        "original_hash": null,
+        "tampered_hash": "SIMULATED-TAMPERED-HASH-3",
+        "accepted_by_vehicle": false
+      }
+    ],
+    "judgement": {
+      "status": "pass",
+      "risk_level": "low",
+      "reasons": [
+        "OTA verification and tamper scenarios did not show acceptance in modeled evaluation"
+      ]
+    },
+    "summary": {
+      "headline": "CLOUD-03 => PASS",
+      "risk_level": "low",
+      "key_points": [
+        "OTA verification and tamper scenarios did not show acceptance in modeled evaluation"
+      ],
+      "observation_count": 20
+    }
+  },
+  "artifacts": {
+    "pcap": "outputs\\cloud03_demo\\evidence\\cloud03.pcapng",
+    "tshark_json": "outputs\\cloud03_demo\\evidence\\cloud03.json",
+    "tls_metadata": "outputs\\cloud03_demo\\evidence\\mitm_tls_metadata.json",
+    "observations": "outputs\\cloud03_demo\\evidence\\observations.json"
+  },
+  "tool_status": {
+    "tshark_bin": null,
+    "newman_bin": null,
+    "mitmdump_bin": null,
+    "tshark": {
+      "ok": false,
+      "stderr": "not found in PATH"
+    },
+    "newman": {
+      "ok": false,
+      "stderr": "not found in PATH"
+    },
+    "mitm": {
+      "ok": true,
+      "note": "Library/bootstrap check is project-specific"
+    }
+  }
+}

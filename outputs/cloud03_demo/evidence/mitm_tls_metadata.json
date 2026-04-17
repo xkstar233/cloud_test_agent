@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-03-31T14:23:26+00:00",
+  "dry_run": true,
+  "flows": [
+    {
+      "host": "api.example.com",
+      "sni": "api.example.com",
+      "tls_version": "TLS1.3",
+      "client_cert_present": false,
+      "server_cert": {
+        "subject_cn": "api.example.com",
+        "issuer_cn": "Example Test CA",
+        "sha256": "DEADBEEF",
+        "expired": false,
+        "self_signed": false
+      }
+    },
+    {
+      "host": "ota.example.com",
+      "sni": "ota.example.com",
+      "tls_version": "TLS1.3",
+      "client_cert_present": false,
+      "server_cert": {
+        "subject_cn": "ota.example.com",
+        "issuer_cn": "Example Test CA",
+        "sha256": "DEADBEEF",
+        "expired": false,
+        "self_signed": false
+      }
+    }
+  ]
+}

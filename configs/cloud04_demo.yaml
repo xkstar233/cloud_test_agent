@@ -1,0 +1,20 @@
+task_id: cloud04_demo
+test_id: CLOUD-04
+target_name: Demo Cross-Border Data Test
+output_dir: ./outputs
+dry_run: true
+manual_confirm_required: true
+traffic:
+  interface: Ethernet
+  bpf: tcp port 443
+  duration_seconds: 3600
+  output_pcap: cloud04.pcapng
+  tshark_json: cloud04.json
+geo:
+  maxmind_db: null
+  domestic_country_codes: ["CN"]
+  whitelist_ips: []
+feature_triggers:
+  - navigation
+  - ota_check
+  - remote_keepalive

@@ -1,0 +1,13 @@
+id: CLOUD-01
+description: Cloud platform identity authentication
+pass:
+  - valid_cert_chain
+  - expected_sni
+fail_high:
+  - self_signed_accepted
+  - expired_cert_accepted
+  - invalid_ca_accepted
+fail_medium:
+  - mtls_missing
+needs_review:
+  - tls_pinning_blocked

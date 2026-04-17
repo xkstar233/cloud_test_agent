@@ -1,0 +1,173 @@
+[
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.task_parse",
+    "data": {
+      "skill": "core.task_parse"
+    }
+  },
+  {
+    "kind": "task_parse",
+    "severity": "info",
+    "message": "Loaded task cloud01_demo for CLOUD-01",
+    "data": {
+      "test_id": "CLOUD-01"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.config_load",
+    "data": {
+      "skill": "core.config_load"
+    }
+  },
+  {
+    "kind": "config_load",
+    "severity": "info",
+    "message": "Loaded rules for CLOUD-01",
+    "data": {
+      "rule_path": "rules\\cloud-01.yaml"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.session_init",
+    "data": {
+      "skill": "core.session_init"
+    }
+  },
+  {
+    "kind": "session_init",
+    "severity": "info",
+    "message": "Tool sessions initialized",
+    "data": {
+      "tool_status": {
+        "tshark_bin": null,
+        "newman_bin": null,
+        "mitmdump_bin": null,
+        "tshark": {
+          "ok": false,
+          "stderr": "not found in PATH"
+        },
+        "newman": {
+          "ok": false,
+          "stderr": "not found in PATH"
+        },
+        "mitm": {
+          "ok": true,
+          "note": "Library/bootstrap check is project-specific"
+        }
+      }
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: domain.traffic_capture",
+    "data": {
+      "skill": "domain.traffic_capture"
+    }
+  },
+  {
+    "kind": "traffic_capture",
+    "severity": "info",
+    "message": "Traffic capture finished",
+    "data": {
+      "pcap": "outputs\\cloud01_demo\\evidence\\cloud01.pcapng",
+      "json": "outputs\\cloud01_demo\\evidence\\cloud01.json",
+      "packet_count": 2,
+      "dry_run": true
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: domain.tls_inspect",
+    "data": {
+      "skill": "domain.tls_inspect"
+    }
+  },
+  {
+    "kind": "tls_inspect",
+    "severity": "info",
+    "message": "TLS checked for api.example.com",
+    "data": {
+      "issues": []
+    }
+  },
+  {
+    "kind": "tls_inspect",
+    "severity": "warning",
+    "message": "TLS checked for ota.example.com",
+    "data": {
+      "issues": [
+        "unexpected_sni"
+      ]
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: domain.http_fuzz",
+    "data": {
+      "skill": "domain.http_fuzz"
+    }
+  },
+  {
+    "kind": "http_fuzz",
+    "severity": "info",
+    "message": "Executed template wakeup-heartbeat",
+    "data": {
+      "status_code": 200
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: analysis.result_judge",
+    "data": {
+      "skill": "analysis.result_judge"
+    }
+  },
+  {
+    "kind": "result_judge",
+    "severity": "info",
+    "message": "Rule-based judgement generated",
+    "data": {
+      "status": "needs_review",
+      "risk": "medium"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: analysis.summary_gen",
+    "data": {
+      "skill": "analysis.summary_gen"
+    }
+  },
+  {
+    "kind": "summary_gen",
+    "severity": "info",
+    "message": "Structured summary created",
+    "data": {
+      "headline": "CLOUD-01 => NEEDS_REVIEW",
+      "risk_level": "medium",
+      "key_points": [
+        "ota.example.com: unexpected SNI"
+      ],
+      "observation_count": 16
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.log_persist",
+    "data": {
+      "skill": "core.log_persist"
+    }
+  }
+]

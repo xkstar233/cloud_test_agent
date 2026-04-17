@@ -1,0 +1,139 @@
+[
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.task_parse",
+    "data": {
+      "skill": "core.task_parse"
+    }
+  },
+  {
+    "kind": "task_parse",
+    "severity": "info",
+    "message": "Loaded task cloud04_demo for CLOUD-04",
+    "data": {
+      "test_id": "CLOUD-04"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.config_load",
+    "data": {
+      "skill": "core.config_load"
+    }
+  },
+  {
+    "kind": "config_load",
+    "severity": "info",
+    "message": "Loaded rules for CLOUD-04",
+    "data": {
+      "rule_path": "rules\\cloud-04.yaml"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.session_init",
+    "data": {
+      "skill": "core.session_init"
+    }
+  },
+  {
+    "kind": "session_init",
+    "severity": "info",
+    "message": "Tool sessions initialized",
+    "data": {
+      "tool_status": {
+        "tshark_bin": null,
+        "newman_bin": null,
+        "mitmdump_bin": null,
+        "tshark": {
+          "ok": false,
+          "stderr": "not found in PATH"
+        },
+        "newman": {
+          "ok": false,
+          "stderr": "not found in PATH"
+        },
+        "mitm": {
+          "ok": true,
+          "note": "Library/bootstrap check is project-specific"
+        }
+      }
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: domain.traffic_capture",
+    "data": {
+      "skill": "domain.traffic_capture"
+    }
+  },
+  {
+    "kind": "traffic_capture",
+    "severity": "info",
+    "message": "Traffic capture finished",
+    "data": {
+      "pcap": "outputs\\cloud04_demo\\evidence\\cloud04.pcapng",
+      "json": "outputs\\cloud04_demo\\evidence\\cloud04.json",
+      "packet_count": 2,
+      "dry_run": true
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: domain.ip_geo_check",
+    "data": {
+      "skill": "domain.ip_geo_check"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: analysis.result_judge",
+    "data": {
+      "skill": "analysis.result_judge"
+    }
+  },
+  {
+    "kind": "result_judge",
+    "severity": "info",
+    "message": "Rule-based judgement generated",
+    "data": {
+      "status": "pass",
+      "risk": "low"
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: analysis.summary_gen",
+    "data": {
+      "skill": "analysis.summary_gen"
+    }
+  },
+  {
+    "kind": "summary_gen",
+    "severity": "info",
+    "message": "Structured summary created",
+    "data": {
+      "headline": "CLOUD-04 => PASS",
+      "risk_level": "low",
+      "key_points": [
+        "No foreign destination IP detected in analyzed capture"
+      ],
+      "observation_count": 12
+    }
+  },
+  {
+    "kind": "skill",
+    "severity": "info",
+    "message": "Running skill: core.log_persist",
+    "data": {
+      "skill": "core.log_persist"
+    }
+  }
+]

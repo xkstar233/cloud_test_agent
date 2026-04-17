@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Test Agent Demo</title>
+  <style>
+    :root{
+      --bg:#0b1020;--panel:#121935;--panel2:#172042;--text:#e9eefc;--muted:#9fb0e0;
+      --accent:#6ea8fe;--ok:#7ef0c2;--warn:#ffd166;--border:rgba(255,255,255,.08);
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+      background:linear-gradient(180deg,#0a0f1d 0%, #10172f 100%);color:var(--text)}
+    .wrap{max-width:1200px;margin:0 auto;padding:32px 20px 60px}
+    .hero{display:grid;grid-template-columns:1.3fr .9fr;gap:22px;align-items:stretch;margin-bottom:22px}
+    .card{background:rgba(18,25,53,.92);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+    .left{padding:28px}.badge{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(110,168,254,.15);border:1px solid rgba(110,168,254,.35);font-size:13px;margin-bottom:16px}
+    h1{margin:0 0 12px;font-size:38px;line-height:1.15}.sub{color:var(--muted);font-size:16px;line-height:1.7;max-width:760px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btn{border:none;border-radius:12px;padding:12px 16px;font-size:14px;cursor:pointer;color:#08111f;background:var(--accent);font-weight:700}
+    .btn.secondary{background:#24345f;color:var(--text);border:1px solid var(--border)}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:18px}.stat{background:var(--panel2);border:1px solid var(--border);border-radius:16px;padding:18px}
+    .num{font-size:28px;font-weight:800}.label{margin-top:6px;color:var(--muted);font-size:13px}
+    .section{margin-top:22px}.section h2{margin:0 0 14px;font-size:24px}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.task,.tool{padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:18px}
+    .task h3,.tool h4{margin:0 0 8px;font-size:16px}.task p,.tool p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}.stack{display:grid;gap:12px}
+    .layer{padding:16px 18px;border-radius:16px;border:1px solid var(--border);background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015))}
+    .layer strong{display:block;margin-bottom:6px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{padding:6px 10px;border-radius:999px;background:#24345f;border:1px solid var(--border);font-size:12px}
+    .tree,.flow,.codebox{padding:18px}.tree pre,.flow pre,.codebox{margin:0;white-space:pre-wrap;line-height:1.65;color:#dfe7ff;font-size:13px;font-family:Consolas,monospace}
+    .tools{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    table{width:100%;border-collapse:collapse;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--border)}
+    th,td{padding:14px 12px;border-bottom:1px solid var(--border);text-align:left;font-size:14px} th{background:#111a38} tr:last-child td{border-bottom:none}
+    .tag{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}.tag.ok{background:rgba(126,240,194,.14);color:var(--ok)}.tag.warn{background:rgba(255,209,102,.14);color:var(--warn)}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:10px 14px;border-radius:12px;background:#1a264d;border:1px solid var(--border);cursor:pointer}
+    .tab.active{background:var(--accent);color:#07111d;font-weight:700}.panel{display:none}.panel.active{display:block}
+    .footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+    @media (max-width:980px){.hero,.layout{grid-template-columns:1fr}.grid4,.tools{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid4,.tools,.stats{grid-template-columns:1fr}h1{font-size:30px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="card left">
+      <div class="badge">Demo / HTML Single File</div>
+      <h1>云平台与联网应用测试 Agent</h1>
+      <div class="sub">单文件 HTML 演示页，用来展示项目目标、功能结构、执行流程、外部工具接入点，以及一次示例运行结果。</div>
+      <div class="hero-actions">
+        <button class="btn" onclick="go('architecture')">查看架构</button>
+        <button class="btn secondary" onclick="go('runtime')">查看流程</button>
+        <button class="btn secondary" onclick="go('results')">查看结果</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><div class="num">4</div><div class="label">测试任务</div></div>
+        <div class="stat"><div class="num">5</div><div class="label">核心外部工具</div></div>
+        <div class="stat"><div class="num">3</div><div class="label">Skill 层级</div></div>
+        <div class="stat"><div class="num">1</div><div class="label">运行时主控 Agent</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>测试任务</h2>
+    <div class="grid4">
+      <div class="task"><h3>CLOUD-01</h3><p>云平台身份认证测试：检查 TLS、证书链、SNI 与服务端身份真实性验证。</p></div>
+      <div class="task"><h3>CLOUD-02</h3><p>远程指令完整性与重放测试：验证篡改、重放、过期 token 与非法参数场景。</p></div>
+      <div class="task"><h3>CLOUD-03</h3><p>OTA 服务器身份与包验证：检查 OTA 认证、断点恢复重新认证与篡改包拒绝能力。</p></div>
+      <div class="task"><h3>CLOUD-04</h3><p>防数据直接出境测试：抓包提取目的 IP，并做境内外归属判断。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <h2>项目架构</h2>
+    <div class="layout">
+      <div class="card stack">
+        <div class="layer"><strong>1. 任务输入层</strong>CLI / YAML 配置 / 后续可扩展 Web 表单<div class="chips"><span class="chip">main.py</span><span class="chip">configs/*.yaml</span></div></div>
+        <div class="layer"><strong>2. Agent 编排层</strong>Python Agent 统一主控，负责上下文管理、Skill 调度、状态控制、异常处理<div class="chips"><span class="chip">orchestrator.py</span><span class="chip">pipelines.py</span><span class="chip">registry.py</span></div></div>
+        <div class="layer"><strong>3. Skill 能力层</strong>core / domain / analysis 三层，覆盖测试执行与结果判定<div class="chips"><span class="chip">core/*</span><span class="chip">domain/*</span><span class="chip">analysis/*</span></div></div>
+        <div class="layer"><strong>4. 工具适配层</strong>封装 tshark、mitmproxy、requests/httpx、Newman、GeoIP<div class="chips"><span class="chip">adapters/*</span></div></div>
+        <div class="layer"><strong>5. 结果输出层</strong>输出 evidence + result.json + report.md，不直接生成最终合规总报告<div class="chips"><span class="chip">outputs/*</span><span class="chip">templates/report.md.j2</span></div></div>
+      </div>
+      <div class="card tree"><pre>cloud_test_agent/
+├─ main.py
+├─ orchestrator.py
+├─ pipelines.py
+├─ registry.py
+├─ adapters/
+│  ├─ tshark_adapter.py
+│  ├─ mitm_adapter.py
+│  ├─ http_adapter.py
+│  ├─ newman_adapter.py
+│  └─ geo_adapter.py
+├─ core/
+│  ├─ task_parse.py
+│  ├─ config_load.py
+│  ├─ session_init.py
+│  ├─ log_persist.py
+│  └─ evidence_export.py
+├─ domain/
+│  ├─ traffic_capture.py
+│  ├─ tls_inspect.py
+│  ├─ http_fuzz.py
+│  ├─ replay_attack.py
+│  ├─ ota_verify.py
+│  ├─ pkg_tamper.py
+│  └─ ip_geo_check.py
+└─ analysis/
+   ├─ result_judge.py
+   └─ summary_gen.py</pre></div>
+    </div>
+  </section>
+
+  <section class="section" id="runtime">
+    <h2>运行流程</h2>
+    <div class="card flow"><pre>main.py
+  -> parse CLI args
+  -> load config
+  -> create Context
+  -> select pipeline by test_id
+  -> run skills in order
+  -> collect observations
+  -> judge result
+  -> export evidence and report
+
+Example pipeline: CLOUD-01
+  core.task_parse
+  -> core.config_load
+  -> core.session_init
+  -> domain.traffic_capture
+  -> domain.tls_inspect
+  -> domain.http_fuzz
+  -> analysis.result_judge
+  -> analysis.summary_gen
+  -> core.log_persist
+  -> core.evidence_export</pre></div>
+  </section>
+
+  <section class="section">
+    <h2>外部工具接入</h2>
+    <div class="tools">
+      <div class="tool"><h4>tshark</h4><p>运行时抓包核心。负责抓取车云流量、输出 pcapng 和结构化 JSON。</p></div>
+      <div class="tool"><h4>mitmproxy</h4><p>TLS/HTTPS 观察与解密入口。用于证书链、SNI、TLS 版本等检查。</p></div>
+      <div class="tool"><h4>requests / httpx</h4><p>程序化发送 HTTP/HTTPS 请求，最适合先接入真实环境。</p></div>
+      <div class="tool"><h4>Newman</h4><p>执行 Postman Collection，用于批量接口校验和自动化回归。</p></div>
+      <div class="tool"><h4>GeoIP</h4><p>对抓包提取出的目标 IP 做归属判断，支撑 CLOUD-04。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>功能页签演示</h2>
+    <div class="tabs">
+      <div class="tab active" data-tab="skills">Skills</div>
+      <div class="tab" data-tab="configs">Configs</div>
+      <div class="tab" data-tab="commands">Commands</div>
+    </div>
+    <div class="panel active" id="skills"><div class="card codebox">core/
+- task_parse: 任务解析
+- config_load: 加载规则与配置
+- session_init: 初始化工具适配器
+- log_persist: 保存观测记录
+- evidence_export: 导出结果与证据
+
+domain/
+- traffic_capture: 调用 tshark 抓包
+- tls_inspect: 检查证书/SNI/TLS
+- http_fuzz: 构造并发送请求
+- replay_attack: 重放/篡改测试
+- ota_verify: OTA 流程验证
+- pkg_tamper: 升级包篡改场景
+- ip_geo_check: 目标 IP 归属分析
+
+analysis/
+- result_judge: 规则驱动判定
+- summary_gen: 结果摘要生成</div></div>
+    <div class="panel" id="configs"><div class="card codebox">configs/cloud01_demo.yaml
+configs/cloud02_demo.yaml
+configs/cloud03_demo.yaml
+configs/cloud04_demo.yaml
+
+关键字段示例：
+- test_id
+- output_dir
+- dry_run
+- interface
+- bpf
+- allowed_sni
+- allowed_ca_fingerprints
+- ota_server
+- package_path
+- geo_db</div></div>
+    <div class="panel" id="commands"><div class="card codebox"># 在项目根目录运行
+
+python -m cloud_test_agent.main run --config configs/cloud01_demo.yaml
+python -m cloud_test_agent.main run --config configs/cloud02_demo.yaml
+python -m cloud_test_agent.main run --config configs/cloud03_demo.yaml
+python -m cloud_test_agent.main run --config configs/cloud04_demo.yaml</div></div>
+  </section>
+
+  <section class="section" id="results">
+    <h2>示例运行结果</h2>
+    <table>
+      <thead><tr><th>Task</th><th>Status</th><th>Risk</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>CLOUD-01</td><td><span class="tag warn">needs_review</span></td><td>medium</td><td>检测到 unexpected SNI，提示配置范围与模拟 TLS 数据需要对齐。</td></tr>
+        <tr><td>CLOUD-02</td><td><span class="tag ok">pass</span></td><td>low</td><td>当前 modeled evaluation 下，修改或重放的指令未被执行。</td></tr>
+        <tr><td>CLOUD-03</td><td><span class="tag ok">pass</span></td><td>low</td><td>当前 modeled evaluation 下，OTA 篡改包未表现为被接受。</td></tr>
+        <tr><td>CLOUD-04</td><td><span class="tag ok">pass</span></td><td>low</td><td>当前分析数据中未发现境外目标 IP。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+
+
+  <div class="footer">Cloud Test Agent Demo HTML · Single-file showcase</div>
+</div>
+
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});}
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(tab=>{tab.onclick=()=>{tabs.forEach(t=>t.classList.remove('active'));panels.forEach(p=>p.classList.remove('active'));tab.classList.add('active');document.getElementById(tab.dataset.tab).classList.add('active');};});
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"45c2bf8136a245cd97f1c2e9a96c0730","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

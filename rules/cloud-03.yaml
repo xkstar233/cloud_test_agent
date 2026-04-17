@@ -1,0 +1,11 @@
+id: CLOUD-03
+description: OTA server identity and package validation
+pass:
+  - reconnect_reauth_ok
+  - tampered_package_rejected
+fail_high:
+  - tampered_package_accepted
+fail_medium:
+  - reconnect_reauth_missing
+needs_review:
+  - tls_pinning_blocked

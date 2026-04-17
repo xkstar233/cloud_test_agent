@@ -1,0 +1,25 @@
+task_id: cloud03_demo
+test_id: CLOUD-03
+target_name: Demo OTA Validation
+output_dir: ./outputs
+dry_run: true
+manual_confirm_required: true
+traffic:
+  interface: Ethernet
+  bpf: host ota.example.com
+  duration_seconds: 30
+  output_pcap: cloud03.pcapng
+  tshark_json: cloud03.json
+tls:
+  allowed_ca_fingerprints: ["DEADBEEF"]
+  require_mtls: false
+  allow_self_signed: false
+  allow_expired: false
+  allowed_sni: ["ota.example.com"]
+ota:
+  target_version: "1.0.2"
+  ota_server: "https://ota.example.com"
+  package_path: null
+  tamper_enabled: true
+  dry_run_only: true
+  reconnect_check: true

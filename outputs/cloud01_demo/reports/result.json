@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-04-01T02:18:02+00:00",
+  "task": {
+    "task_id": "cloud01_demo",
+    "test_id": "CLOUD-01",
+    "target_name": "Demo Vehicle Cloud Auth",
+    "dry_run": true
+  },
+  "judgement": {
+    "status": "needs_review",
+    "risk_level": "medium",
+    "reasons": [
+      "ota.example.com: unexpected SNI"
+    ]
+  },
+  "results": {
+    "task": {
+      "task_id": "cloud01_demo",
+      "test_id": "CLOUD-01",
+      "target_name": "Demo Vehicle Cloud Auth",
+      "dry_run": true
+    },
+    "traffic_capture": {
+      "pcap": "outputs\\cloud01_demo\\evidence\\cloud01.pcapng",
+      "json": "outputs\\cloud01_demo\\evidence\\cloud01.json",
+      "packet_count": 2,
+      "dry_run": true
+    },
+    "tls_inspect": {
+      "path": "outputs\\cloud01_demo\\evidence\\mitm_tls_metadata.json",
+      "flow_count": 2,
+      "dry_run": true
+    },
+    "tls_findings": [
+      {
+        "host": "api.example.com",
+        "issues": [],
+        "flow": {
+          "host": "api.example.com",
+          "sni": "api.example.com",
+          "tls_version": "TLS1.3",
+          "client_cert_present": false,
+          "server_cert": {
+            "subject_cn": "api.example.com",
+            "issuer_cn": "Example Test CA",
+            "sha256": "DEADBEEF",
+            "expired": false,
+            "self_signed": false
+          }
+        }
+      },
+      {
+        "host": "ota.example.com",
+        "issues": [
+          "unexpected_sni"
+        ],
+        "flow": {
+          "host": "ota.example.com",
+          "sni": "ota.example.com",
+          "tls_version": "TLS1.3",
+          "client_cert_present": false,
+          "server_cert": {
+            "subject_cn": "ota.example.com",
+            "issuer_cn": "Example Test CA",
+            "sha256": "DEADBEEF",
+            "expired": false,
+            "self_signed": false
+          }
+        }
+      }
+    ],
+    "http_fuzz": [
+      {
+        "dry_run": true,
+        "name": "wakeup-heartbeat",
+        "method": "POST",
+        "url": "https://api.example.com/v1/vehicle/wakeup",
+        "status_code": 200,
+        "response_json": {
+          "ok": true,
+          "echo": {
+            "headers": {
+              "Authorization": "Bearer DEMO_TOKEN"
+            },
+            "json": {
+              "vin": "DEMO_VIN"
+            }
+          }
+        }
+      }
+    ],
+    "judgement": {
+      "status": "needs_review",
+      "risk_level": "medium",
+      "reasons": [
+        "ota.example.com: unexpected SNI"
+      ]
+    },
+    "summary": {
+      "headline": "CLOUD-01 => NEEDS_REVIEW",
+      "risk_level": "medium",
+      "key_points": [
+        "ota.example.com: unexpected SNI"
+      ],
+      "observation_count": 16
+    }
+  },
+  "artifacts": {
+    "pcap": "outputs\\cloud01_demo\\evidence\\cloud01.pcapng",
+    "tshark_json": "outputs\\cloud01_demo\\evidence\\cloud01.json",
+    "tls_metadata": "outputs\\cloud01_demo\\evidence\\mitm_tls_metadata.json",
+    "observations": "outputs\\cloud01_demo\\evidence\\observations.json"
+  },
+  "tool_status": {
+    "tshark_bin": null,
+    "newman_bin": null,
+    "mitmdump_bin": null,
+    "tshark": {
+      "ok": false,
+      "stderr": "not found in PATH"
+    },
+    "newman": {
+      "ok": false,
+      "stderr": "not found in PATH"
+    },
+    "mitm": {
+      "ok": true,
+      "note": "Library/bootstrap check is project-specific"
+    }
+  }
+}

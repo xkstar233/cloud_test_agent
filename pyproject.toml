@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-test-agent"
+version = "0.1.0"
+description = "Cloud platform and connected application security test agent"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+  "Jinja2>=3.1",
+  "pydantic>=2.7",
+  "httpx>=0.27",
+  "requests>=2.31",
+  "cryptography>=42.0",
+  "geoip2>=4.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-03-31T14:23:29+00:00",
+  "task": {
+    "task_id": "cloud04_demo",
+    "test_id": "CLOUD-04",
+    "target_name": "Demo Cross-Border Data Test",
+    "dry_run": true
+  },
+  "judgement": {
+    "status": "pass",
+    "risk_level": "low",
+    "reasons": [
+      "No foreign destination IP detected in analyzed capture"
+    ]
+  },
+  "results": {
+    "task": {
+      "task_id": "cloud04_demo",
+      "test_id": "CLOUD-04",
+      "target_name": "Demo Cross-Border Data Test",
+      "dry_run": true
+    },
+    "traffic_capture": {
+      "pcap": "outputs\\cloud04_demo\\evidence\\cloud04.pcapng",
+      "json": "outputs\\cloud04_demo\\evidence\\cloud04.json",
+      "packet_count": 2,
+      "dry_run": true
+    },
+    "ip_geo_check": {
+      "all_destinations": {
+        "203.0.113.10": {
+          "geo": {
+            "ip": "203.0.113.10",
+            "valid": true,
+            "country_code": "PRV",
+            "country_name": "Private",
+            "domestic": true
+          },
+          "first_seen_epoch": "1710000000.001",
+          "dst_port": "443",
+          "sni": "api.example.com"
+        },
+        "198.51.100.25": {
+          "geo": {
+            "ip": "198.51.100.25",
+            "valid": true,
+            "country_code": "PRV",
+            "country_name": "Private",
+            "domestic": true
+          },
+          "first_seen_epoch": "1710000010.123",
+          "dst_port": "443",
+          "sni": "ota.example.com"
+        }
+      },
+      "foreign_destinations": {},
+      "foreign_count": 0
+    },
+    "judgement": {
+      "status": "pass",
+      "risk_level": "low",
+      "reasons": [
+        "No foreign destination IP detected in analyzed capture"
+      ]
+    },
+    "summary": {
+      "headline": "CLOUD-04 => PASS",
+      "risk_level": "low",
+      "key_points": [
+        "No foreign destination IP detected in analyzed capture"
+      ],
+      "observation_count": 12
+    }
+  },
+  "artifacts": {
+    "pcap": "outputs\\cloud04_demo\\evidence\\cloud04.pcapng",
+    "tshark_json": "outputs\\cloud04_demo\\evidence\\cloud04.json",
+    "observations": "outputs\\cloud04_demo\\evidence\\observations.json"
+  },
+  "tool_status": {
+    "tshark_bin": null,
+    "newman_bin": null,
+    "mitmdump_bin": null,
+    "tshark": {
+      "ok": false,
+      "stderr": "not found in PATH"
+    },
+    "newman": {
+      "ok": false,
+      "stderr": "not found in PATH"
+    },
+    "mitm": {
+      "ok": true,
+      "note": "Library/bootstrap check is project-specific"
+    }
+  }
+}

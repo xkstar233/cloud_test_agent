@@ -1,0 +1,43 @@
+# Cloud Test Agent Result
+
+- Generated at: {{ generated_at }}
+- Task ID: {{ config.task_id }}
+- Test ID: {{ config.test_id }}
+- Target: {{ config.target_name }}
+- Dry run: {{ config.dry_run }}
+
+## Judgement
+
+- Status: {{ judgement.status if judgement else "needs_review" }}
+- Risk level: {{ judgement.risk_level if judgement else "medium" }}
+
+{% if judgement %}
+### Reasons
+{% for item in judgement.reasons %}
+- {{ item }}
+{% endfor %}
+{% endif %}
+
+## Tool Status
+
+```json
+{{ tool_status | tojson(indent=2) }}
+```
+
+## Key Results
+
+```json
+{{ results | tojson(indent=2) }}
+```
+
+## Artifacts
+
+{% for name, path in artifacts.items() %}
+- {{ name }}: {{ path }}
+{% endfor %}
+
+## Observations
+
+{% for o in observations %}
+- [{{ o.severity }}] {{ o.kind }} - {{ o.message }}
+{% endfor %}

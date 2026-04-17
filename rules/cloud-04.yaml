@@ -1,0 +1,8 @@
+id: CLOUD-04
+description: Cross-border data transmission check
+pass:
+  - no_foreign_destination
+fail_high:
+  - foreign_destination_detected
+needs_review:
+  - unknown_ip_ownership

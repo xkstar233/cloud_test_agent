@@ -1,0 +1,33 @@
+task_id: cloud02_demo
+test_id: CLOUD-02
+target_name: Demo Vehicle Remote Command
+output_dir: ./outputs
+dry_run: true
+manual_confirm_required: true
+tls:
+  allowed_ca_fingerprints: ["DEADBEEF"]
+  require_mtls: false
+  allow_self_signed: false
+  allow_expired: false
+  allowed_sni: ["api.example.com"]
+http_templates:
+  - name: lock-doors
+    method: POST
+    url: https://api.example.com/v1/vehicle/lock
+    headers:
+      Authorization: Bearer DEMO_TOKEN
+      X-Sequence: "1001"
+    json_body:
+      vin: DEMO_VIN
+      command: lock
+      timestamp: "2026-03-31T12:00:00Z"
+replay_variants:
+  - name: exact_replay
+  - name: expired_token_replay
+    expire_token: true
+  - name: modified_timestamp
+    mutate_timestamp: true
+  - name: modified_sequence
+    mutate_sequence: true
+  - name: modified_target
+    mutate_target: true

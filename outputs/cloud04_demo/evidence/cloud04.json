@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-03-31T14:23:29+00:00",
+  "mode": "dry_run",
+  "interface": "Ethernet",
+  "bpf": "tcp port 443",
+  "packets": [
+    {
+      "frame.time_epoch": "1710000000.001",
+      "ip.dst": "203.0.113.10",
+      "ip.src": "192.168.10.2",
+      "tcp.dstport": "443",
+      "tls.handshake.extensions_server_name": "api.example.com"
+    },
+    {
+      "frame.time_epoch": "1710000010.123",
+      "ip.dst": "198.51.100.25",
+      "ip.src": "192.168.10.2",
+      "tcp.dstport": "443",
+      "tls.handshake.extensions_server_name": "ota.example.com"
+    }
+  ]
+}

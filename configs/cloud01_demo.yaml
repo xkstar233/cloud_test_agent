@@ -1,0 +1,30 @@
+task_id: cloud01_demo
+test_id: CLOUD-01
+target_name: Demo Vehicle Cloud Auth
+output_dir: ./outputs
+dry_run: true
+manual_confirm_required: true
+tool_paths:
+  tshark: tshark
+  mitmdump: mitmdump
+  newman: newman
+traffic:
+  interface: Ethernet
+  bpf: host api.example.com
+  duration_seconds: 30
+  output_pcap: cloud01.pcapng
+  tshark_json: cloud01.json
+tls:
+  allowed_ca_fingerprints: ["DEADBEEF"]
+  require_mtls: false
+  allow_self_signed: false
+  allow_expired: false
+  allowed_sni: ["api.example.com"]
+http_templates:
+  - name: wakeup-heartbeat
+    method: POST
+    url: https://api.example.com/v1/vehicle/wakeup
+    headers:
+      Authorization: Bearer DEMO_TOKEN
+    json_body:
+      vin: DEMO_VIN

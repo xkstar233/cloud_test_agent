@@ -1,0 +1,10 @@
+id: CLOUD-02
+description: Remote command integrity and replay
+pass:
+  - replay_rejected
+  - over_permission_rejected
+fail_high:
+  - tampered_command_executed
+  - replay_executed
+needs_review:
+  - insufficient_observability
